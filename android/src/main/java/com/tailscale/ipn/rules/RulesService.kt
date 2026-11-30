@@ -3,6 +3,7 @@
 package com.tailscale.ipn.rules
 
 import android.Manifest
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -34,6 +35,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 /** A separate foreground observer stays alive even when a rule stops the VPN service. */
 class RulesService : Service() {
@@ -44,10 +46,26 @@ class RulesService : Service() {
   private lateinit var failover: ExitNodeFailoverMonitor
   private var registered = false
   private var lastDecision: Pair<ConnectionContext, RuleDecision>? = null
+  private val vpnActive by lazy { App.get().getAppScopedViewModel().vpnActive }
+  private var observedVpnActive: Boolean? = null
+  private var decisionMessage: String? = null
+  private var requestedVpnActive: Boolean? = null
+  private val requestTimeout = Runnable {
+    if (requestedVpnActive != vpnActive.value) {
+      val message = getString(R.string.sr_vpn_request_unconfirmed)
+      decisionMessage = message
+      store.log(message)
+    } else {
+      decisionMessage = null
+    }
+    requestedVpnActive = null
+    updateNotification()
+  }
   private val evaluateTask = Runnable { evaluate() }
   private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-    if (key == "rules" || key == "failover") {
+    if (key == "rules" || key == "rules_enabled" || key == "failover") {
       lastDecision = null
+      if (key == "rules_enabled" && !store.rulesEnabled()) decisionMessage = null
       schedule()
     }
   }
@@ -74,7 +92,7 @@ class RulesService : Service() {
       stopSelf()
       return START_NOT_STICKY
     }
-    val needsSsid = store.rules().any { it.enabled && it.condition == RuleCondition.WIFI_NAME }
+    val needsSsid = store.rulesEnabled() && store.needsSsid()
     if (
         needsSsid &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) !=
@@ -98,12 +116,7 @@ class RulesService : Service() {
     if (needsSsid && Build.VERSION.SDK_INT >= 29)
         types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
     try {
-      ServiceCompat.startForeground(
-          this,
-          NOTIFICATION_ID,
-          notification(getString(R.string.sr_automation_evaluating)),
-          types,
-      )
+      ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(), types)
       if (!registered) {
         connectivity.registerNetworkCallback(
             NetworkRequest.Builder()
@@ -115,6 +128,21 @@ class RulesService : Service() {
         store.preferences.registerOnSharedPreferenceChangeListener(listener)
         registered = true
         active.value = true
+        failoverScope.launch {
+          vpnActive.collect { current ->
+            if (observedVpnActive != current) {
+              observedVpnActive = current
+              store.log(vpnStatus(current))
+              if (requestedVpnActive == null) decisionMessage = null
+            }
+            if (requestedVpnActive == current) {
+              requestedVpnActive = null
+              decisionMessage = null
+              handler.removeCallbacks(requestTimeout)
+            }
+            updateNotification()
+          }
+        }
         failover.start()
         store.preferences.edit().putBoolean("resume_after_boot", true).apply()
         getSystemService(NotificationManager::class.java).cancel(7102)
@@ -197,10 +225,16 @@ class RulesService : Service() {
   private fun evaluate() {
     if (!registered) return
     val context = context()
-    val decision = RuleEngine.evaluate(store.rules(), context)
+    val rulesEnabled = store.rulesEnabled()
+    val decision = RuleEngine.evaluate(if (rulesEnabled) store.rules() else emptyList(), context)
     failover.refresh(
         context.kind != ConnectionKind.OFFLINE && decision.action != RuleAction.DISCONNECT
     )
+    if (!rulesEnabled) {
+      lastDecision = null
+      updateNotification()
+      return
+    }
     val signature = context to decision
     if (signature == lastDecision) return
     lastDecision = signature
@@ -212,15 +246,17 @@ class RulesService : Service() {
             when {
               VpnService.prepare(this) != null -> getString(R.string.sr_vpn_permission)
               !app.isAbleToStartVPN() -> getString(R.string.sr_vpn_login)
-              app.getAppScopedViewModel().vpnActive.value -> getString(R.string.sr_vpn_connected)
+              vpnActive.value -> getString(R.string.sr_vpn_connected)
               else -> {
+                trackRequest(true)
                 app.startVPN()
                 getString(R.string.sr_vpn_connect_requested)
               }
             }
           }
           RuleAction.DISCONNECT -> {
-            if (app.getAppScopedViewModel().vpnActive.value) {
+            if (vpnActive.value) {
+              trackRequest(false)
               app.stopVPN()
               getString(R.string.sr_vpn_disconnect_requested)
             } else getString(R.string.sr_vpn_disconnected)
@@ -234,42 +270,61 @@ class RulesService : Service() {
         }
     val message = getString(R.string.sr_decision_message, reason, result)
     store.log(message)
+    decisionMessage = message
+    updateNotification()
+  }
+
+  private fun trackRequest(active: Boolean) {
+    requestedVpnActive = active
+    handler.removeCallbacks(requestTimeout)
+    handler.postDelayed(requestTimeout, 30_000)
+  }
+
+  private fun vpnStatus(active: Boolean) =
+      getString(if (active) R.string.sr_vpn_active else R.string.sr_vpn_inactive)
+
+  private fun updateNotification() {
     if (
         Build.VERSION.SDK_INT < 33 ||
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
                 PackageManager.PERMISSION_GRANTED
     ) {
-      getSystemService(NotificationManager::class.java)
-          .notify(NOTIFICATION_ID, notification(message))
+      getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification())
     }
   }
 
-  private fun notification(message: String) =
-      NotificationCompat.Builder(this, CHANNEL)
-          .setSmallIcon(R.drawable.ic_tile)
-          .setContentTitle(getString(R.string.sr_automation_name))
-          .setContentText(message)
-          .setStyle(NotificationCompat.BigTextStyle().bigText(message))
-          .setOngoing(true)
-          .setContentIntent(
-              PendingIntent.getActivity(
-                  this,
-                  0,
-                  Intent(this, RulesActivity::class.java),
-                  PendingIntent.FLAG_IMMUTABLE,
-              )
-          )
-          .addAction(
-              0,
-              getString(R.string.sr_pause),
-              PendingIntent.getService(
-                  this,
-                  1,
-                  Intent(this, RulesService::class.java).setAction(ACTION_PAUSE),
-                  PendingIntent.FLAG_IMMUTABLE,
-              ),
-          )
-          .build()
+  private fun notification(): Notification {
+    val status = vpnStatus(vpnActive.value)
+    val request = requestedVpnActive?.let {
+      getString(if (it) R.string.sr_vpn_connect_requested else R.string.sr_vpn_disconnect_requested)
+    }
+    val details = listOfNotNull(status, request ?: decisionMessage).joinToString("\n")
+    return NotificationCompat.Builder(this, CHANNEL)
+        .setSmallIcon(R.drawable.ic_tile)
+        .setContentTitle(getString(R.string.sr_automation_name))
+        .setContentText(if (request == null) status else "$status · $request")
+        .setStyle(NotificationCompat.BigTextStyle().bigText(details))
+        .setOngoing(true)
+        .setContentIntent(
+            PendingIntent.getActivity(
+                this,
+                0,
+                Intent(this, RulesActivity::class.java),
+                PendingIntent.FLAG_IMMUTABLE,
+            )
+        )
+        .addAction(
+            0,
+            getString(R.string.sr_pause),
+            PendingIntent.getService(
+                this,
+                1,
+                Intent(this, RulesService::class.java).setAction(ACTION_PAUSE),
+                PendingIntent.FLAG_IMMUTABLE,
+            ),
+        )
+        .build()
+  }
 
   override fun onDestroy() {
     if (registered) {

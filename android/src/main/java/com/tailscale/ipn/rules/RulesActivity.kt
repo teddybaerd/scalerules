@@ -2,17 +2,11 @@
 // SPDX-License-Identifier: BSD-3-Clause
 package com.tailscale.ipn.rules
 
-import android.Manifest
 import android.content.Intent
 import android.content.SharedPreferences
-import android.content.pm.PackageManager
-import android.net.VpnService
-import android.os.Build
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -22,7 +16,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import com.tailscale.ipn.R
 import com.tailscale.ipn.ui.theme.AppTheme
 import java.text.DateFormat
@@ -30,25 +23,6 @@ import java.util.Date
 import java.util.UUID
 
 open class RulesActivity : ComponentActivity() {
-  private val permissionRequest =
-      registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        val needsSsid =
-            RulesStore(this).rules().any { rule ->
-              rule.enabled && rule.condition == RuleCondition.WIFI_NAME
-            }
-        if (
-            needsSsid &&
-                ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) !=
-                    PackageManager.PERMISSION_GRANTED
-        ) {
-          Toast.makeText(this, getString(R.string.sr_permission_needed), Toast.LENGTH_LONG).show()
-        } else prepareVpn()
-      }
-  private val vpnRequest =
-      registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        if (VpnService.prepare(this) == null) startObserver()
-      }
-
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     title =
@@ -59,31 +33,10 @@ open class RulesActivity : ComponentActivity() {
     setContent { AppTheme { Surface { RulesScreen() } } }
   }
 
-  private fun resumeRules() {
-    val permissions = mutableListOf<String>()
-    if (RulesStore(this).rules().any { it.enabled && it.condition == RuleCondition.WIFI_NAME }) {
-      permissions += Manifest.permission.ACCESS_COARSE_LOCATION
-      permissions += Manifest.permission.ACCESS_FINE_LOCATION
-    }
-    if (Build.VERSION.SDK_INT >= 33) permissions += Manifest.permission.POST_NOTIFICATIONS
-    val missing = permissions.filter {
-      ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
-    }
-    if (missing.isEmpty()) prepareVpn() else permissionRequest.launch(missing.toTypedArray())
-  }
-
-  private fun prepareVpn() {
-    val intent = VpnService.prepare(this)
-    if (intent == null) startObserver() else vpnRequest.launch(intent)
-  }
-
-  private fun pauseObserver(intent: Intent) {
-    RulesStore(this).preferences.edit().putBoolean("resume_after_boot", false).apply()
-    stopService(intent)
-  }
-
-  private fun startObserver() {
-    ContextCompat.startForegroundService(this, Intent(this, RulesService::class.java))
+  private fun pauseRules() {
+    val store = RulesStore(this)
+    store.setRulesEnabled(false)
+    store.stopIfIdle(this)
   }
 
   @Composable
@@ -98,7 +51,6 @@ open class RulesActivity : ComponentActivity() {
     }
     val rules = remember(revision) { store.rules() }
     val journal = remember(revision) { store.journal() }
-    val running by RulesService.running.collectAsState()
     var editing by remember { mutableStateOf<ConnectionRule?>(null) }
     var deleting by remember { mutableStateOf<ConnectionRule?>(null) }
     Scaffold(
@@ -119,12 +71,11 @@ open class RulesActivity : ComponentActivity() {
           verticalArrangement = Arrangement.spacedBy(12.dp),
       ) {
         val failoverPage = this@RulesActivity is ExitNodeFailoverActivity
-        Text(
-            stringResource(
-                if (failoverPage) R.string.sr_failover_shared_automation
-                else R.string.sr_rules_intro
-            )
+        com.tailscale.ipn.ui.view.Setting.Text(
+            titleRes = R.string.sr_rules_automation_toggle,
+            trailingContent = { AutomationSwitch(failoverPage) },
         )
+        if (!failoverPage) Text(stringResource(R.string.sr_rules_intro))
         if (!failoverPage) {
           var bootEnabled by remember {
             mutableStateOf(store.preferences.getBoolean("start_on_boot", false))
@@ -155,26 +106,10 @@ open class RulesActivity : ComponentActivity() {
             }
           }
         }
-        Button(
-            onClick = {
-              if (running) pauseObserver(Intent(this@RulesActivity, RulesService::class.java))
-              else resumeRules()
-            }
-        ) {
-          Text(
-              if (running) stringResource(R.string.sr_rules_pause)
-              else stringResource(R.string.sr_rules_start)
-          )
-        }
-        Text(
-            if (running) stringResource(R.string.sr_rules_active)
-            else stringResource(R.string.sr_rules_paused),
-            style = MaterialTheme.typography.titleMedium,
-        )
         if (failoverPage)
             ExitNodeFailoverSettings(store.failover()) { config ->
-              pauseObserver(Intent(this@RulesActivity, RulesService::class.java))
-              store.saveFailover(config)
+              store.saveFailover(config.copy(enabled = false))
+              store.stopIfIdle(this@RulesActivity)
             }
         Text(stringResource(R.string.sr_rules_permissions))
         TextButton(
@@ -232,7 +167,7 @@ open class RulesActivity : ComponentActivity() {
                   Switch(
                       checked = rule.enabled,
                       onCheckedChange = { enabled ->
-                        pauseObserver(Intent(this@RulesActivity, RulesService::class.java))
+                        pauseRules()
                         store.save(
                             rules.map { if (it.id == rule.id) it.copy(enabled = enabled) else it }
                         )
@@ -307,7 +242,7 @@ open class RulesActivity : ComponentActivity() {
           confirmButton = {
             TextButton(
                 onClick = {
-                  pauseObserver(Intent(this@RulesActivity, RulesService::class.java))
+                  pauseRules()
                   store.save(rules.filterNot { it.id == rule.id })
                   deleting = null
                 }
@@ -327,7 +262,7 @@ open class RulesActivity : ComponentActivity() {
             onDismiss = { editing = null },
             onSave = { updated ->
               // Pause before editing so permission/service types can be rechecked on resume.
-              pauseObserver(Intent(this@RulesActivity, RulesService::class.java))
+              pauseRules()
               store.save(
                   if (rules.any { it.id == updated.id })
                       rules.map { if (it.id == updated.id) updated else it }
@@ -341,7 +276,7 @@ open class RulesActivity : ComponentActivity() {
   }
 
   private fun move(store: RulesStore, rules: List<ConnectionRule>, from: Int, to: Int) {
-    pauseObserver(Intent(this, RulesService::class.java))
+    pauseRules()
     val updated = rules.toMutableList()
     updated.add(to, updated.removeAt(from))
     store.save(updated)

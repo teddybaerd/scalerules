@@ -451,6 +451,10 @@
     <string name="sr_automation_failed">Could not start automation: %1$s</string>
     <string name="sr_automation_stopped">Automation paused; VPN state unchanged</string>
     <string name="sr_pause">Pause</string>
+    <string name="sr_rules_automation_toggle">Automation</string>
+    <string name="sr_vpn_active">VPN connection active</string>
+    <string name="sr_vpn_inactive">VPN connection inactive</string>
+    <string name="sr_vpn_request_unconfirmed">VPN request could not be confirmed</string>
     <string name="sr_vpn_unchanged">VPN unchanged</string>
     <string name="sr_vpn_permission">Not connected: VPN permission missing</string>
     <string name="sr_vpn_login">Not connected: sign in first</string>
@@ -531,7 +535,7 @@
     <string name="sr_boot_resume">Tap to resume rule automation after reboot.</string>
     <string name="sr_boot_hint">Resume only if automation was active before reboot. For named Wi-Fi rules, allow Location → Allow all the time in app info after granting precise location. Otherwise a notification asks you to resume manually. Requires notification permission; Android may delay startup until after unlock. Force stop prevents automatic startup.</string>
     <string name="sr_failover_title">Exit-node failover (Beta)</string>
-    <string name="sr_failover_hint">Use up to three exit nodes in priority order: primary, optional secondary, final backup. Changes pause shared rule automation; resume it above. Select the primary once in the exit-node picker.</string>
+    <string name="sr_failover_hint">Use up to three exit nodes in priority order: primary, optional secondary, final backup. Changes pause failover; enable it again above. Select the primary once in the exit-node picker.</string>
     <string name="sr_failover_login">Connect to your account to choose exit nodes.</string>
     <string name="sr_failover_other_profile">The saved failover belongs to another account and is inactive here.</string>
     <string name="sr_failover_primary">Primary exit node (priority 1)</string>
