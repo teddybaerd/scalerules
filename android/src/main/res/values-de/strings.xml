@@ -381,6 +381,10 @@
     <string name="sr_automation_failed">Automatik konnte nicht starten: %1$s</string>
     <string name="sr_automation_stopped">Automatik pausiert; VPN-Zustand unverändert</string>
     <string name="sr_pause">Pausieren</string>
+    <string name="sr_rules_automation_toggle">Automatik</string>
+    <string name="sr_vpn_active">VPN-Verbindung aktiv</string>
+    <string name="sr_vpn_inactive">VPN-Verbindung inaktiv</string>
+    <string name="sr_vpn_request_unconfirmed">VPN-Anforderung konnte nicht bestätigt werden</string>
     <string name="sr_vpn_unchanged">VPN unverändert</string>
     <string name="sr_vpn_permission">Nicht verbunden: VPN-Freigabe fehlt</string>
     <string name="sr_vpn_login">Nicht verbunden: zuerst anmelden</string>
@@ -461,7 +465,7 @@
     <string name="sr_boot_resume">Tippe hier, um die Regelautomatik nach dem Neustart fortzusetzen.</string>
     <string name="sr_boot_hint">Fortsetzen nur, wenn die Automatik vor dem Neustart aktiv war. Für Regeln mit WLAN-Namen nach der genauen Standortfreigabe in der App-Info Standort → Immer zulassen wählen. Andernfalls weist eine Benachrichtigung auf das manuelle Fortsetzen hin. Benachrichtigungen müssen erlaubt sein; Android kann den Start bis nach dem Entsperren verzögern. Nach Stopp erzwingen ist kein Autostart möglich.</string>
     <string name="sr_failover_title">Exit-Node-Failover (Beta)</string>
-    <string name="sr_failover_hint">Bis zu drei Exit Nodes nach Priorität nutzen: Hauptknoten, optionaler zweiter Knoten, letzter Ersatz. Änderungen pausieren die gemeinsame Regelautomatik; oben wieder starten. Den Hauptknoten einmal in der Exit-Node-Auswahl aktivieren.</string>
+    <string name="sr_failover_hint">Bis zu drei Exit Nodes nach Priorität nutzen: Hauptknoten, optionaler zweiter Knoten, letzter Ersatz. Änderungen pausieren Failover. Du kannst es oben wieder aktivieren. Den Hauptknoten einmal in der Exit-Node-Auswahl aktivieren.</string>
     <string name="sr_failover_login">Zum Auswählen der Exit Nodes mit deinem Konto verbinden.</string>
     <string name="sr_failover_other_profile">Das gespeicherte Failover gehört zu einem anderen Konto und ist hier inaktiv.</string>
     <string name="sr_failover_primary">Hauptknoten (Priorität 1)</string>

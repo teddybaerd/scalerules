@@ -66,20 +66,6 @@ fun ExitNodeFailoverSettings(
       }
       Row(verticalAlignment = Alignment.CenterVertically) {
         Switch(
-            checked = config.enabled,
-            enabled =
-                available &&
-                    config.copy(enabled = true).valid &&
-                    nodes.any { it.StableID == config.primaryID } &&
-                    nodes.any { it.StableID == config.fallbackID } &&
-                    (config.secondaryID.isEmpty() ||
-                        nodes.any { it.StableID == config.secondaryID }),
-            onCheckedChange = { onSave(config.copy(enabled = it)) },
-        )
-        Text(stringResource(R.string.sr_failover_enable))
-      }
-      Row(verticalAlignment = Alignment.CenterVertically) {
-        Switch(
             checked = config.autoReturn,
             enabled = available,
             onCheckedChange = { onSave(config.copy(autoReturn = it)) },

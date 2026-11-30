@@ -3,6 +3,7 @@
 package com.tailscale.ipn.rules
 
 import android.content.Context
+import android.content.Intent
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -22,6 +23,20 @@ class RulesStore(context: Context) {
   fun saveFailover(config: ExitNodeFailoverConfig) {
     preferences.edit().putString("failover", json.encodeToString(config)).apply()
   }
+
+  fun rulesEnabled(): Boolean = preferences.getBoolean("rules_enabled", true)
+
+  fun setRulesEnabled(enabled: Boolean) {
+    preferences.edit().putBoolean("rules_enabled", enabled).apply()
+  }
+
+  fun stopIfIdle(context: Context) {
+    if (rulesEnabled() || failover().enabled) return
+    preferences.edit().putBoolean("resume_after_boot", false).apply()
+    context.stopService(Intent(context, RulesService::class.java))
+  }
+
+  fun needsSsid(): Boolean = rules().any { it.enabled && it.condition == RuleCondition.WIFI_NAME }
 
   fun rules(): List<ConnectionRule> = json.decodeFromString(preferences.getString("rules", "[]")!!)
 

@@ -1,7 +1,7 @@
 # Manual connection rules
 
 Open Settings > Verbindungsregeln. No rules are created automatically. There is
-no learning function. Create rules, set their order, then explicitly start automation.
+no learning function. Create rules, set their order, then enable automation with the switch on the Settings list or on the rules page.
 
 Conditions: exact Wi-Fi SSID, any Wi-Fi, mobile, offline, any connected network.
 Actions: connect, disconnect, or preserve the current VPN state.
@@ -9,7 +9,7 @@ The first enabled matching rule wins. No match preserves the current state.
 Warnings identify rules completely hidden by earlier rules, including conflicting actions.
 A specific SSID exception should precede a general Wi-Fi rule.
 
-Every configuration change pauses automation. Review changes and start it again.
+Editing rules pauses rule automation. Review changes and enable it again with the switch.
 Pausing never disconnects the VPN. A separate foreground notification permits pausing
 while the VPN itself is off. Physical networks are chosen with the same selection
 logic as the existing Tailscale client; the VPN interface is excluded.
@@ -84,11 +84,12 @@ and https://developer.samsung.com/mobile/app-management.html.
 ## Exit-node failover (Beta)
 
 In Settings > Exit-node failover, choose a primary, optional secondary and final
-backup exit node from the current account. Enable failover, select the primary
-once in the normal exit-node picker and resume the shared rule automation.
+backup exit node from the current account. Select the primary once in the normal
+exit-node picker and enable failover using the switch in Settings or on the
+failover page. Connection rules and failover can run independently.
 Defaults are a 30-second waiting period and three confirmation probes for both
-outage switches and optional automatic returns. Changing settings pauses
-rule automation, which can be resumed on either settings page.
+outage switches and optional automatic returns. Editing failover settings
+disables failover until it is enabled again.
 
 Priority is primary > secondary > final backup. An empty secondary preserves
 existing two-node configurations. Duplicate selections are rejected. A reported

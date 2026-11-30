@@ -203,17 +203,7 @@ fun MainView(
             },
             trailingContent = {
               Box(modifier = Modifier.padding(8.dp), contentAlignment = Alignment.CenterEnd) {
-                when (user) {
-                  null -> SettingsButton { navigation.onNavigateToSettings() }
-                  else -> {
-                    Avatar(
-                        profile = user,
-                        size = 36,
-                        { navigation.onNavigateToSettings() },
-                        isFocusable = true,
-                    )
-                  }
-                }
+                SettingsButton { navigation.onNavigateToSettings() }
               }
             },
         )

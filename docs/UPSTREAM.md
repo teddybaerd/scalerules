@@ -1,12 +1,13 @@
 # Upstream provenance
 
 Repository: https://github.com/tailscale/tailscale-android
-Release: 1.104.5-t788384763-gd8673104f
-Commit: d8673104f600c05b8c20b64d0e70951ed670236a
+Release: 1.104.7-tfb3b9b296-g226f029a3
+Commit: 226f029a3ef5d0263dfb6cf4c79a243eec99ed86
 
-The imported release retains its original Git ancestry. Upstream workflows
-were replaced by a foundation workflow with explicit permissions.
-The VPN engine and pinned Go dependencies are unchanged.
+ScaleRules retains its original Android import ancestry. The VPN engine and
+Go toolchain follow the upstream Android release above, which pins Tailscale
+1.104.7 and Go 1.27.4. ScaleRules also updates `github.com/klauspost/compress`
+to 1.20.2 for [GO-2026-6865](https://pkg.go.dev/vuln/GO-2026-6865).
 
 For updates, merge a reviewed stable Android release and retain its matching
 go.mod, go.sum and go.toolchain.rev together. Do not blindly run update-oss:

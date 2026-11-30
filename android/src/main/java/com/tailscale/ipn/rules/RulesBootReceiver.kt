@@ -32,8 +32,9 @@ class RulesBootReceiver : BroadcastReceiver() {
         .getOrElse {
           return
         }
-    if (rules.none { it.enabled }) return
-    val needsSsid = rules.any { it.enabled && it.condition == RuleCondition.WIFI_NAME }
+    if ((!store.rulesEnabled() || rules.none { it.enabled }) && !store.failover().enabled) return
+    val needsSsid =
+        store.rulesEnabled() && rules.any { it.enabled && it.condition == RuleCondition.WIFI_NAME }
     val backgroundAllowed =
         !needsSsid ||
             Build.VERSION.SDK_INT < 29 ||

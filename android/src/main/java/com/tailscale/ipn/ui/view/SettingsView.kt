@@ -32,6 +32,7 @@ import com.tailscale.ipn.R
 import com.tailscale.ipn.mdm.AlwaysNeverUserDecides
 import com.tailscale.ipn.mdm.MDMSettings
 import com.tailscale.ipn.mdm.ShowHide
+import com.tailscale.ipn.rules.AutomationSwitch
 import com.tailscale.ipn.ui.Links
 import com.tailscale.ipn.ui.theme.link
 import com.tailscale.ipn.ui.theme.listItem
@@ -85,6 +86,7 @@ fun SettingsView(
       Setting.Text(
           titleRes = R.string.sr_rules_title,
           subtitle = stringResource(R.string.sr_rules_subtitle),
+          trailingContent = { AutomationSwitch(failover = false) },
           onClick = {
             context.startActivity(
                 android.content.Intent(
@@ -97,6 +99,7 @@ fun SettingsView(
       Lists.ItemDivider()
       Setting.Text(
           titleRes = R.string.sr_failover_title,
+          trailingContent = { AutomationSwitch(failover = true) },
           onClick = {
             context.startActivity(
                 android.content.Intent(
@@ -213,6 +216,7 @@ object Setting {
       subtitle: String? = null,
       destructive: Boolean = false,
       enabled: Boolean = true,
+      trailingContent: (@Composable () -> Unit)? = null,
       onClick: (() -> Unit)? = null,
   ) {
     var modifier: Modifier = Modifier
@@ -221,6 +225,7 @@ object Setting {
     }
     ListItem(
         modifier = modifier,
+        trailingContent = trailingContent,
         colors = MaterialTheme.colorScheme.listItem,
         headlineContent = {
           Text(
