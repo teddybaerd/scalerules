@@ -21,7 +21,7 @@
 
 ScaleRules is an independent Android VPN client for **Tailscale and Headscale**, with automatic connection rules that you define yourself.
 
-Current stable release: **[0.3.0](https://github.com/teddybaerd/scalerules/releases/tag/v0.3.0)**.
+Current stable release: **[0.5.0](https://github.com/teddybaerd/scalerules/releases/tag/v0.5.0)**.
 
 Signed APKs are available from [GitHub Releases](https://github.com/teddybaerd/scalerules/releases). Distribution is through GitHub, the built-in updater or Obtainium. Publication on the Google Play Store is not planned.
 
@@ -34,6 +34,8 @@ The app interface, connection rules and related notifications are available in *
 Your rule names and Wi-Fi names remain unchanged. Existing journal entries retain their original language. Technical diagnostics supplied by the VPN engine may still appear in English.
 
 ### Connection rules with priorities
+
+Open Settings with the gear icon. Connection rules and exit-node failover each have their own switch, available in Settings and on their respective pages.
 
 Under **Settings → Connection rules**, you define conditions and actions:
 
@@ -62,7 +64,7 @@ More details: [Connection rules](docs/RULES.md).
 
 ### Exit-node failover (Beta)
 
-Configure failover under **Settings → Exit-node failover** and resume automation. It is disabled by default and supports three prioritized nodes: **primary → optional secondary → final backup**. Existing two-node configurations remain compatible.
+Configure failover under **Settings → Exit-node failover** and enable it with its switch. It is disabled by default and supports three prioritized nodes: **primary → optional secondary → final backup**. Existing two-node configurations remain compatible.
 
 The monitor uses peer status and confirmation probes to switch to a reachable replacement. Optional automatic return selects the highest-priority confirmed reachable node. Outage switching and return use the same configured waiting period and confirmation count. Failover works while automation and VPN are running; its settings belong to the current account. Manually selecting a different node suspends failover.
 
@@ -109,7 +111,9 @@ Choose your sign-in method under **Settings → Accounts**: Tailscale sign-in/re
 
 ## Changes in previous builds
 
-- **0.3.0 (current):** three prioritized exit nodes, dedicated Beta failover settings, matching switch/return timing, DNS recovery checks, separate rule/failover journals and removal of automatic Tailscale diagnostic uploads. [Full release notes](docs/releases/0.3.0.md).
+- **0.5.0 (current):** Tailscale 1.106.4 with hybrid post-quantum WireGuard handshakes. [Release notes](docs/releases/0.5.0.md).
+- **0.4.0:** gear icon for Settings, separate automation switches and confirmed VPN status in the rule journal and ongoing notification. [Release notes](docs/releases/0.4.0.md).
+- **0.3.0:** three prioritized exit nodes, dedicated Beta failover settings, matching switch/return timing, DNS recovery checks, separate rule/failover journals and removal of automatic Tailscale diagnostic uploads. [Full release notes](docs/releases/0.3.0.md).
 - **0.2.9:** optional preferred/backup exit-node failover with confirmed switching and delayed return; automatic recovery of active rule automation after app updates, with permission-aware recovery notifications.
 - **0.2.8:** Tailscale Android 1.104.5, reviewed security/dependency maintenance, and nickname-only ScaleRules attribution.
 - **0.2.7:** background update notifications, optional rules autostart after reboot, own copyright in About, and Android/Compose dependency updates. Compile SDK 37.2, target SDK 36, minimum SDK 26.
@@ -139,7 +143,9 @@ Temporary CI debug APKs use different signing keys and are not a permanent updat
 
 ## Security and development
 
-The current foundation is **Tailscale Android 1.104.5**. ScaleRules preserves the original Git history and license notices. Its Android application ID is `io.github.teddybaerd.scalerules`; the internal Kotlin/Java namespace is retained to simplify upstream updates.
+The VPN core is **Tailscale 1.106.4**. When both peers use Tailscale 1.106 or later, WireGuard automatically adds **ML-KEM-768** to the handshake to help protect recorded VPN traffic against future quantum decryption. [Tailscale security details](https://tailscale.com/blog/pqc-key-exchange)
+
+ScaleRules preserves the original Git history and license notices. Its Android application ID is `io.github.teddybaerd.scalerules`; the internal Kotlin/Java namespace is retained to simplify upstream updates.
 
 The [security and upstream monitor](https://github.com/teddybaerd/scalerules/issues/6) collects new bulletins and review candidates. Matching a package version to an advisory does not establish an exploitable Android vulnerability. VPN engine changes are reviewed and tested before adoption.
 
@@ -168,7 +174,7 @@ ScaleRules is an independent project and is neither published nor endorsed by Ta
 
 ScaleRules ist ein unabhängiger Android-VPN-Client für **Tailscale und Headscale** mit selbst festgelegten automatischen Verbindungsregeln.
 
-Aktuelle stabile Version: **[0.3.0](https://github.com/teddybaerd/scalerules/releases/tag/v0.3.0)**.
+Aktuelle stabile Version: **[0.5.0](https://github.com/teddybaerd/scalerules/releases/tag/v0.5.0)**.
 
 Signierte APKs stehen unter [GitHub Releases](https://github.com/teddybaerd/scalerules/releases) bereit. Die Verteilung erfolgt über GitHub, den integrierten Updater oder Obtainium. Eine Veröffentlichung im Google Play Store ist nicht vorgesehen.
 
@@ -181,6 +187,8 @@ Die App-Oberfläche, Verbindungsregeln und zugehörigen Benachrichtigungen stehe
 Eigene Regelnamen und WLAN-Namen werden unverändert übernommen. Bereits gespeicherte Protokolleinträge behalten ihre ursprüngliche Sprache. Technische Diagnosemeldungen des VPN-Kerns können weiterhin englisch sein.
 
 ### Verbindungsregeln mit Priorität
+
+Das Zahnrad öffnet die Einstellungen. Verbindungsregeln und Exit-Node-Failover haben jeweils einen eigenen Schalter in der Übersicht und auf ihrer Unterseite.
 
 Unter **Einstellungen → Verbindungsregeln** legst du Bedingungen und Aktionen selbst fest:
 
@@ -209,7 +217,7 @@ Weitere Details: [Verbindungsregeln](docs/RULES.md).
 
 ### Exit-Node-Failover (Beta)
 
-Unter **Einstellungen → Exit-Node-Failover** einrichten und die Automatik starten. Die Funktion ist standardmäßig ausgeschaltet und unterstützt drei priorisierte Knoten: **Hauptknoten → optionaler zweiter Knoten → letzter Ersatzknoten**. Bestehende Konfigurationen mit zwei Knoten bleiben kompatibel.
+Unter **Einstellungen → Exit-Node-Failover** einrichten und über den zugehörigen Schalter aktivieren. Die Funktion ist standardmäßig ausgeschaltet und unterstützt drei priorisierte Knoten: **Hauptknoten → optionaler zweiter Knoten → letzter Ersatzknoten**. Bestehende Konfigurationen mit zwei Knoten bleiben kompatibel.
 
 Die Überwachung verwendet Statusmeldungen und Bestätigungsprüfungen für den Wechsel zu einem erreichbaren Ersatz. Die optionale automatische Rückkehr wählt den höchstpriorisierten, bestätigt erreichbaren Knoten. Ausweichen und Rückkehr verwenden dieselbe eingestellte Wartezeit und Anzahl von Bestätigungen. Failover läuft bei aktiver Automatik und aktivem VPN; die Einstellungen gehören zum aktuellen Konto. Die manuelle Auswahl eines anderen Knotens setzt Failover aus.
 
@@ -256,7 +264,9 @@ Unter **Einstellungen → Konten** sind Tailscale-Anmeldung/Registrierung, weite
 
 ## Änderungen der bisherigen Builds
 
-- **0.3.0 (aktuell):** drei priorisierte Exit Nodes, eigene Beta-Failover-Einstellungen, gleiche Ausweich-/Rückkehrzeiten, DNS-Prüfung nach Wechseln, getrennte Regel-/Failover-Protokolle und Entfernung automatischer Tailscale-Diagnose-Uploads. [Vollständige Release-Hinweise](docs/releases/0.3.0.md).
+- **0.5.0 (aktuell):** Tailscale 1.106.4 mit hybridem Post-Quanten-Schlüsselaustausch für WireGuard. [Release-Hinweise](docs/releases/0.5.0.md).
+- **0.4.0:** Zahnrad für die Einstellungen, getrennte Automatikschalter und bestätigter VPN-Status im Regelprotokoll und in der Dauerbenachrichtigung. [Release-Hinweise](docs/releases/0.4.0.md).
+- **0.3.0:** drei priorisierte Exit Nodes, eigene Beta-Failover-Einstellungen, gleiche Ausweich-/Rückkehrzeiten, DNS-Prüfung nach Wechseln, getrennte Regel-/Failover-Protokolle und Entfernung automatischer Tailscale-Diagnose-Uploads. [Vollständige Release-Hinweise](docs/releases/0.3.0.md).
 - **0.2.9:** optionales Exit-Node-Failover mit Haupt- und Ersatzknoten, bestätigter Umschaltung und verzögerter Rückkehr; automatische Wiederaufnahme aktiver Regelautomatik nach App-Updates sowie Hinweise zum Fortsetzen bei fehlenden Berechtigungen oder blockiertem Hintergrundstart.
 - **0.2.8:** Tailscale Android 1.104.5, geprüfte Sicherheits-/Abhängigkeitspflege und ScaleRules-Copyright nur mit GitHub-Nick.
 - **0.2.7:** Update-Benachrichtigungen im Hintergrund, optionaler Regelautostart nach Neustart, eigener Copyright-Hinweis unter Über sowie aktualisierte Android-/Compose-Abhängigkeiten. Compile SDK 37.2, Ziel-SDK 36, Mindest-SDK 26.
@@ -286,7 +296,9 @@ Temporäre CI-Debug-APKs verwenden andere Signierschlüssel und sind kein dauerh
 
 ## Sicherheit und Weiterentwicklung
 
-Die aktuelle Grundlage ist **Tailscale Android 1.104.5**. ScaleRules behält die ursprüngliche Git-Historie und die Lizenzhinweise bei. Die Android-Anwendungs-ID lautet `io.github.teddybaerd.scalerules`; der interne Kotlin-/Java-Namensraum bleibt zur einfacheren Übernahme von Upstream-Änderungen erhalten.
+Der VPN-Kern ist **Tailscale 1.106.4**. Wenn beide Gegenstellen Tailscale 1.106 oder neuer nutzen, ergänzt WireGuard den Schlüsselaustausch automatisch um **ML-KEM-768**. Das schützt mitgeschnittenen VPN-Verkehr zusätzlich vor späteren Entschlüsselungsversuchen mit Quantencomputern. [Sicherheitsdetails von Tailscale](https://tailscale.com/blog/pqc-key-exchange)
+
+ScaleRules behält die ursprüngliche Git-Historie und die Lizenzhinweise bei. Die Android-Anwendungs-ID lautet `io.github.teddybaerd.scalerules`; der interne Kotlin-/Java-Namensraum bleibt zur einfacheren Übernahme von Upstream-Änderungen erhalten.
 
 Der [Sicherheits- und Upstream-Monitor](https://github.com/teddybaerd/scalerules/issues/6) sammelt neue Meldungen und Prüfkandidaten. Paketversions-Treffer sind kein Nachweis einer ausnutzbaren Android-Schwachstelle. Änderungen am VPN-Kern werden geprüft und getestet übernommen.
 
