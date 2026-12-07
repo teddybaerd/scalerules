@@ -340,7 +340,9 @@ private fun RuleEditor(
                 label = { Text(stringResource(R.string.sr_condition_label)) },
                 supportingText = { Text(stringResource(R.string.sr_condition_hint)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(conditionMenu) },
-                modifier = Modifier.menuAnchor().fillMaxWidth(),
+                modifier =
+                    Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                        .fillMaxWidth(),
             )
             ExposedDropdownMenu(
                 expanded = conditionMenu,
@@ -375,7 +377,9 @@ private fun RuleEditor(
                 label = { Text(stringResource(R.string.sr_action_label)) },
                 supportingText = { Text(stringResource(R.string.sr_action_hint)) },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(actionMenu) },
-                modifier = Modifier.menuAnchor().fillMaxWidth(),
+                modifier =
+                    Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                        .fillMaxWidth(),
             )
             ExposedDropdownMenu(expanded = actionMenu, onDismissRequest = { actionMenu = false }) {
               RuleAction.entries.forEach { item ->
