@@ -26,6 +26,7 @@ updates:
     groups:
       android-minor-patch:
         patterns: ['*']
+        exclude-patterns: ['com.ncorti.ktfmt.gradle']
         update-types: [minor, patch]
   - package-ecosystem: gomod
     directory: /
