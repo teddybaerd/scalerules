@@ -562,6 +562,10 @@
     <string name="sr_failover_shared_automation">Failover uses the same automation service as connection rules. Starting or pausing here also starts or pauses connection rules.</string>
     <string name="sr_dns_unavailable_title">DNS unavailable</string>
     <string name="sr_dns_unavailable_text">ScaleRules cannot reach the configured DNS servers. Internet connectivity may be affected.</string>
+    <string name="sr_exit_node_unresponsive_title">Exit node unresponsive</string>
+    <string name="sr_exit_node_unresponsive_text">The selected exit node is not responding. Internet connectivity may be affected.</string>
+    <string name="sr_exit_node_unresponsive_named_text">The selected exit node “%1$s” is not responding. Internet connectivity may be affected.</string>
+    <string name="sr_exit_node_unresponsive_since_text">The selected exit node “%1$s” has not responded since %2$s at %3$s. Internet connectivity may be affected.</string>
     <string name="sr_failover_dns_ok">Exit-node failover: DNS responds through the configured resolver after switching.</string>
     <string name="sr_failover_dns_failed">Exit-node failover: DNS check after switching failed; the warning is retained while DNS remains unavailable.</string>
     <string name="sr_failover_timing_dns_hint">The same waiting time and confirmation count apply to outage switches and returns. DNS is checked after each switch through the configured resolver; persistent DNS failures remain visible.</string>

@@ -492,6 +492,10 @@
     <string name="sr_failover_shared_automation">Failover verwendet dieselbe Automatik wie die Verbindungsregeln. Starten oder Pausieren gilt gemeinsam für beide Funktionen.</string>
     <string name="sr_dns_unavailable_title">DNS nicht verfügbar</string>
     <string name="sr_dns_unavailable_text">ScaleRules kann die konfigurierten DNS-Server nicht erreichen. Die Internetverbindung kann dadurch beeinträchtigt sein.</string>
+    <string name="sr_exit_node_unresponsive_title">Exit Node antwortet nicht</string>
+    <string name="sr_exit_node_unresponsive_text">Der ausgewählte Exit Node antwortet nicht. Die Internetverbindung kann beeinträchtigt sein.</string>
+    <string name="sr_exit_node_unresponsive_named_text">Der ausgewählte Exit Node „%1$s“ antwortet nicht. Die Internetverbindung kann beeinträchtigt sein.</string>
+    <string name="sr_exit_node_unresponsive_since_text">Der ausgewählte Exit Node „%1$s“ antwortet seit dem %2$s um %3$s Uhr nicht mehr. Die Internetverbindung kann beeinträchtigt sein.</string>
     <string name="sr_failover_dns_ok">Exit-Node-Failover: DNS antwortet nach dem Wechsel über den konfigurierten Resolver.</string>
     <string name="sr_failover_dns_failed">Exit-Node-Failover: DNS-Prüfung nach dem Wechsel fehlgeschlagen; bei weiterhin gestörtem DNS bleibt die Warnung bestehen.</string>
     <string name="sr_failover_timing_dns_hint">Für Ausfallwechsel und Rückkehr gelten dieselbe Wartezeit und Anzahl an Bestätigungsprüfungen. Nach jedem Wechsel wird DNS über den konfigurierten Resolver geprüft; anhaltende DNS-Fehler bleiben sichtbar.</string>
