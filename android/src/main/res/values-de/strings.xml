@@ -259,7 +259,7 @@
     <string name="request_timed_out_make_sure_that_is_online">Zeitüberschreitung. Stelle sicher, dass „%1$s“ online ist.</string>
     <string name="split_tunneling">VPN-Ausnahmen für Apps</string>
     <string name="your_current_selection_will_be_cleared">Deine aktuelle Auswahl wird gelöscht.</string>
-    <string name="filter_apps_allowed_to_access_tailscale">Lege fest, welche Apps das VPN verwenden dürfen.</string>
+    <string name="filter_apps_allowed_to_access_tailscale">Lege fest, welche Apps das VPN umgehen dürfen. (Split Tunneling)</string>
     <string name="selected_apps_will_access_the_internet_directly_without_using_tailscale">Ausgewählte Apps greifen direkt auf das Internet zu und umgehen das VPN.</string>
     <string name="selected_apps_will_access_tailscale">Nur ausgewählte Apps dürfen das VPN verwenden.</string>
     <string name="count_excluded_apps">Ausgeschlossene Apps (%1$s)</string>

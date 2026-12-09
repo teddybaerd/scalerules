@@ -312,7 +312,7 @@
     <string name="request_timed_out_make_sure_that_is_online">Request timed out. Make sure that \'%1$s\' is online.</string>
     <string name="split_tunneling">App split tunneling</string>
     <string name="your_current_selection_will_be_cleared">Your current selection will be cleared.</string>
-    <string name="filter_apps_allowed_to_access_tailscale">Filter what apps are allowed to access Tailscale.</string>
+    <string name="filter_apps_allowed_to_access_tailscale">Choose which apps can bypass the VPN. (Split Tunneling)</string>
     <string name="selected_apps_will_access_the_internet_directly_without_using_tailscale">Apps you select will access the internet without using Tailscale.</string>
     <string name="selected_apps_will_access_tailscale">Only apps you select will be allowed to access Tailscale.</string>
     <string name="count_excluded_apps">Excluded apps (%1$s)</string>
