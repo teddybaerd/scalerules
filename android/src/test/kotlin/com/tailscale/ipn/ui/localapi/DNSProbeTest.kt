@@ -13,7 +13,7 @@ class DNSProbeTest {
               ByteArray(12).apply {
                 this[2] = (flags shr 8).toByte()
                 this[3] = flags.toByte()
-              }
+              },
           )
 
   @Test

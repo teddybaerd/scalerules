@@ -68,7 +68,7 @@ fun PingView(model: PingViewModel = viewModel()) {
   val pingValues: List<Double> by model.latencyValues.collectAsState()
   val chartEntryModel =
       entryModelOf(
-          pingValues.withIndex().map { FloatEntry((it.index + 1).toFloat(), it.value.toFloat()) }
+          pingValues.withIndex().map { FloatEntry((it.index + 1).toFloat(), it.value.toFloat()) },
       )
   val errorMessage: String? by model.errorMessage.collectAsState()
 
@@ -155,7 +155,7 @@ fun PingView(model: PingViewModel = viewModel()) {
                         ),
                     guideline =
                         axisGuidelineComponent(
-                            color = MaterialTheme.colorScheme.secondaryContainer
+                            color = MaterialTheme.colorScheme.secondaryContainer,
                         ),
                 ),
             bottomAxis =
@@ -168,7 +168,7 @@ fun PingView(model: PingViewModel = viewModel()) {
                         ),
                     guideline =
                         axisGuidelineComponent(
-                            color = MaterialTheme.colorScheme.secondaryContainer
+                            color = MaterialTheme.colorScheme.secondaryContainer,
                         ),
                 ),
         )

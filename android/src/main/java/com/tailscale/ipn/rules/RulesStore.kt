@@ -52,7 +52,7 @@ class RulesStore(context: Context) {
         RuleJournal.append(
             journal(),
             RuleJournalEntry(System.currentTimeMillis(), message, category),
-        )
+        ),
     )
   }
 

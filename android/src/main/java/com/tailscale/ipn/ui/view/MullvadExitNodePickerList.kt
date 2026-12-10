@@ -40,7 +40,7 @@ fun MullvadExitNodePickerList(
     Scaffold(
         topBar = {
           Header(R.string.choose_mullvad_exit_node, onBack = nav.onNavigateBackToExitNodes)
-        }
+        },
     ) { innerPadding ->
       val mullvadExitNodes by model.mullvadExitNodesByCountryCode.collectAsState()
 

@@ -405,7 +405,7 @@ class App : UninitializedApp(), libtailscale.AppContext, ViewModelStoreOwner {
                 pointToPoint = nif.isPointToPoint,
                 multicast = nif.supportsMulticast(),
                 addrs = addrs,
-            )
+            ),
         )
       } catch (_: Exception) {
         continue
@@ -756,7 +756,7 @@ open class UninitializedApp : Application() {
             .setContentIntent(pendingIntent)
     if (!vpnRunning || !hideDisconnectAction) {
       builder.addAction(
-          NotificationCompat.Action.Builder(0, actionLabel, pendingButtonIntent).build()
+          NotificationCompat.Action.Builder(0, actionLabel, pendingButtonIntent).build(),
       )
     }
     return builder.build()

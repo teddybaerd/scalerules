@@ -75,7 +75,7 @@ class PeerCategorizer {
         duplicateStableIDs.isEmpty() &&
             duplicateNodeIDs.isEmpty() &&
             !selfInPeersByStableID &&
-            !selfInPeersByNodeID
+            !selfInPeersByNodeID,
     ) {
       buildString {
         append("Invalid PeerCategorizer input")
@@ -93,7 +93,7 @@ class PeerCategorizer {
                 "$stableID=[" +
                     nodes.joinToString(",") { node -> "nodeID=${node.ID}/user=${node.User}" } +
                     "]"
-              }
+              },
           )
         }
       }

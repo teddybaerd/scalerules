@@ -38,7 +38,7 @@ object ScaleRulesNotice {
             channel,
             context.getString(title),
             NotificationManager.IMPORTANCE_DEFAULT,
-        )
+        ),
     )
     if (
         !NotificationManagerCompat.from(context).areNotificationsEnabled() ||

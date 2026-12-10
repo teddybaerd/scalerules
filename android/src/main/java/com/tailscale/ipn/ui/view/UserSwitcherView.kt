@@ -63,7 +63,7 @@ fun UserSwitcherView(nav: UserSwitcherNav, viewModel: UserSwitcherViewModel = vi
             R.string.accounts,
             onBack = nav.backToSettings,
         )
-      }
+      },
   ) { innerPadding ->
     Column(
         modifier = Modifier.padding(innerPadding).fillMaxWidth(),
@@ -172,7 +172,7 @@ fun UserSwitcherView(nav: UserSwitcherNav, viewModel: UserSwitcherViewModel = vi
                     Intent(Intent.ACTION_VIEW, Uri.parse("https://tailscale.com/contact/support"))
                 context.startActivity(intent)
                 showDeleteDialog = false
-              }
+              },
           ) {
             Text(text = stringResource(R.string.contact_support))
           }

@@ -81,8 +81,8 @@ class BackgroundSettingsActivity : ComponentActivity() {
             Text(stringResource(R.string.sr_background_explanation))
             Text(
                 stringResource(
-                    if (exempt) R.string.sr_background_exempt else R.string.sr_background_optimized
-                )
+                    if (exempt) R.string.sr_background_exempt else R.string.sr_background_optimized,
+                ),
             )
             Text(stringResource(R.string.sr_background_unused_steps))
             Text(stringResource(R.string.sr_background_android_steps))
@@ -93,7 +93,7 @@ class BackgroundSettingsActivity : ComponentActivity() {
                           this@BackgroundSettingsActivity,
                           Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
                       )
-                }
+                },
             ) {
               Text(stringResource(R.string.sr_background_battery_button))
             }
@@ -104,7 +104,7 @@ class BackgroundSettingsActivity : ComponentActivity() {
                           this@BackgroundSettingsActivity,
                           appSettings(this@BackgroundSettingsActivity),
                       )
-                }
+                },
             ) {
               Text(stringResource(R.string.sr_background_app_button))
             }
@@ -117,7 +117,7 @@ class BackgroundSettingsActivity : ComponentActivity() {
                             .setPackage("com.samsung.android.lool")
                             .putExtra("activity_type", 2)
                     unavailable = !openSettings(this@BackgroundSettingsActivity, intent)
-                  }
+                  },
               ) {
                 Text(stringResource(R.string.sr_background_samsung_button))
               }
@@ -177,7 +177,7 @@ fun BackgroundSetupPrompt(enabled: Boolean = true): Boolean {
                 )
                     dismiss()
                 else unavailable = true
-              }
+              },
           ) {
             Text(stringResource(R.string.sr_background_app_button))
           }

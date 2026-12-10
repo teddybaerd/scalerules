@@ -151,7 +151,7 @@ fun SearchView(
                         focusManager.clearFocus()
                         onNavigateBack()
                         viewModel.updateSearchTerm("")
-                      }
+                      },
                   ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -168,7 +168,7 @@ fun SearchView(
                           viewModel.updateSearchTerm("")
                           focusManager.clearFocus()
                           keyboardController?.hide()
-                        }
+                        },
                     ) {
                       Icon(
                           Icons.Default.Clear,
@@ -219,7 +219,7 @@ fun SearchView(
                             Box(
                                 modifier =
                                     Modifier.size(10.dp)
-                                        .background(onlineColor, RoundedCornerShape(50))
+                                        .background(onlineColor, RoundedCornerShape(50)),
                             )
                             Spacer(modifier = Modifier.size(8.dp))
                             Text(peer.displayName)
@@ -231,7 +231,7 @@ fun SearchView(
                           Text(peerSet.sectionTitle())
                           Text(
                               peer.Addresses?.firstOrNull()?.split("/")?.first()
-                                  ?: stringResource(R.string.sr_no_ip)
+                                  ?: stringResource(R.string.sr_no_ip),
                           )
                         }
                       },

@@ -59,7 +59,7 @@ class UpdateWorker(context: Context, parameters: WorkerParameters) :
       val request =
           PeriodicWorkRequestBuilder<UpdateWorker>(12, TimeUnit.HOURS)
               .setConstraints(
-                  Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+                  Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build(),
               )
               .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.MINUTES)
               .build()

@@ -45,7 +45,7 @@ internal fun readCurrentWifi(context: Context): CurrentWifi {
         return CurrentWifi(error = WifiReadError.PERMISSION)
     if (
         !LocationManagerCompat.isLocationEnabled(
-            context.getSystemService(LocationManager::class.java)
+            context.getSystemService(LocationManager::class.java),
         )
     )
         return CurrentWifi(error = WifiReadError.LOCATION)

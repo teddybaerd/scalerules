@@ -266,7 +266,7 @@ fun MainView(
         ModalBottomSheet(
             onDismissRequest = {
               viewModel.pendingTaildrop.isPresentingPendingItemsList.value = false
-            }
+            },
         ) {
           InlineShareListSheet(viewModel = viewModel.pendingTaildrop)
         }
@@ -327,7 +327,7 @@ private fun ExitNodeStatus(navAction: () -> Unit, viewModel: MainViewModel) {
 
   Box(
       modifier =
-          Modifier.fillMaxWidth().background(color = MaterialTheme.colorScheme.surfaceContainer)
+          Modifier.fillMaxWidth().background(color = MaterialTheme.colorScheme.surfaceContainer),
   ) {
     if (nodeState == NodeState.OFFLINE_MDM) {
       Box(
@@ -336,10 +336,10 @@ private fun ExitNodeStatus(navAction: () -> Unit, viewModel: MainViewModel) {
                   .clip(shape = RoundedCornerShape(10.dp, 10.dp, 10.dp, 10.dp))
                   .background(MaterialTheme.colorScheme.customErrorContainer)
                   .fillMaxWidth()
-                  .align(Alignment.TopCenter)
+                  .align(Alignment.TopCenter),
       ) {
         Column(
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 36.dp, bottom = 16.dp)
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 36.dp, bottom = 16.dp),
         ) {
           Text(
               text =
@@ -356,7 +356,7 @@ private fun ExitNodeStatus(navAction: () -> Unit, viewModel: MainViewModel) {
         modifier =
             Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)
                 .clip(shape = RoundedCornerShape(10.dp, 10.dp, 10.dp, 10.dp))
-                .fillMaxWidth()
+                .fillMaxWidth(),
     ) {
       ListItem(
           modifier = Modifier.clickable { navAction() },
@@ -431,7 +431,7 @@ private fun ExitNodeStatus(navAction: () -> Unit, viewModel: MainViewModel) {
                       NodeState.ACTIVE_NOT_RUNNING -> stringResource(id = R.string.enable)
                       NodeState.RUNNING_AS_EXIT_NODE -> stringResource(id = R.string.stop)
                       else -> stringResource(id = R.string.disable)
-                    }
+                    },
                 )
               }
             }
@@ -720,7 +720,7 @@ fun PeerList(
                       "/self=${self?.ID == peer.ID}"
                 } +
                 "]"
-          }
+          },
       )
     }
   }
@@ -731,7 +731,8 @@ fun PeerList(
     } else {
       if (!isAndroidTV()) {
         Box(
-            modifier = Modifier.fillMaxWidth().background(color = MaterialTheme.colorScheme.surface)
+            modifier =
+                Modifier.fillMaxWidth().background(color = MaterialTheme.colorScheme.surface),
         ) {
           OutlinedTextField(
               modifier =
@@ -753,7 +754,7 @@ fun PeerList(
                       onClick = {
                         focusManager.clearFocus()
                         onSearch("")
-                      }
+                      },
                   ) {
                     Icon(
                         imageVector =
@@ -786,7 +787,7 @@ fun PeerList(
                 .weight(1f) // LazyColumn gets the remaining vertical space
                 .onFocusChanged { isListFocussed = it.isFocused }
                 .background(color = MaterialTheme.colorScheme.surface)
-                .windowInsetsPadding(WindowInsets.navigationBars)
+                .windowInsetsPadding(WindowInsets.navigationBars),
     ) {
       // Handle case when no results are found
       if (showNoResults) {
@@ -795,7 +796,7 @@ fun PeerList(
               Modifier.height(16.dp)
                   .fillMaxSize()
                   .focusable(false)
-                  .background(color = MaterialTheme.colorScheme.surface)
+                  .background(color = MaterialTheme.colorScheme.surface),
           )
           Lists.LargeTitle(
               stringResource(id = R.string.no_results),
@@ -836,7 +837,7 @@ fun PeerList(
                               .background(
                                   color = peer.connectedColor(netmap),
                                   shape = RoundedCornerShape(percent = 50),
-                              )
+                              ),
                   )
                   Text(
                       text = peer.displayName,
@@ -856,7 +857,7 @@ fun PeerList(
                     text = peer.Addresses?.first()?.split("/")?.first() ?: "",
                     style =
                         MaterialTheme.typography.bodyMedium.copy(
-                            lineHeight = MaterialTheme.typography.titleMedium.lineHeight
+                            lineHeight = MaterialTheme.typography.titleMedium.lineHeight,
                         ),
                 )
               },
@@ -949,7 +950,7 @@ fun DeviceDropdownMenu(
         },
         text = {
           Text(
-              text = stringResource(if (isFavorite) R.string.unpin_device else R.string.pin_device)
+              text = stringResource(if (isFavorite) R.string.unpin_device else R.string.pin_device),
           )
         },
         onClick = {
@@ -1004,7 +1005,7 @@ fun ExpiryNotification(netmap: Netmap.NetworkMap, action: () -> Unit = {}) {
         modifier =
             Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp)
                 .clip(shape = RoundedCornerShape(10.dp, 10.dp, 10.dp, 10.dp))
-                .fillMaxWidth()
+                .fillMaxWidth(),
     ) {
       ListItem(
           modifier = Modifier.clickable { action() },
@@ -1053,7 +1054,7 @@ fun Search(
   var isNavigating by remember { mutableStateOf(false) }
   Box(
       modifier =
-          Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(top = 8.dp)
+          Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(top = 8.dp),
   ) {
     Box(
         modifier =
@@ -1066,7 +1067,7 @@ fun Search(
                   isNavigating = true
                   onSearchBarClick()
                 }
-                .padding(horizontal = 16.dp) // Internal padding
+                .padding(horizontal = 16.dp), // Internal padding
     ) {
       Row(
           verticalAlignment = Alignment.CenterVertically, // Ensure icon aligns with text

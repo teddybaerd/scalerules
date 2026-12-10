@@ -109,7 +109,7 @@ class RulesService : Service() {
                 CHANNEL,
                 getString(R.string.sr_automation_name),
                 NotificationManager.IMPORTANCE_LOW,
-            )
+            ),
         )
     var types =
         if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
@@ -150,8 +150,8 @@ class RulesService : Service() {
             getString(
                 if (intent?.action == RulesBootReceiver.ACTION_UPDATE)
                     R.string.sr_automation_resumed_update
-                else R.string.sr_automation_started
-            )
+                else R.string.sr_automation_started,
+            ),
         )
       }
       lastDecision = null
@@ -228,7 +228,7 @@ class RulesService : Service() {
     val rulesEnabled = store.rulesEnabled()
     val decision = RuleEngine.evaluate(if (rulesEnabled) store.rules() else emptyList(), context)
     failover.refresh(
-        context.kind != ConnectionKind.OFFLINE && decision.action != RuleAction.DISCONNECT
+        context.kind != ConnectionKind.OFFLINE && decision.action != RuleAction.DISCONNECT,
     )
     if (!rulesEnabled) {
       lastDecision = null
@@ -311,7 +311,7 @@ class RulesService : Service() {
                 0,
                 Intent(this, RulesActivity::class.java),
                 PendingIntent.FLAG_IMMUTABLE,
-            )
+            ),
         )
         .addAction(
             0,

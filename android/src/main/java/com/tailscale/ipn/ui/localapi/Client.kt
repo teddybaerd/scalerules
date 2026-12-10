@@ -178,7 +178,7 @@ class Client(private val scope: CoroutineScope) {
             part.contentLength = file.DeclaredSize
             part.body = InputStreamAdapter(stream)
             part
-          }
+          },
       )
     } catch (e: Exception) {
       parts.forEach { it.body.close() }
@@ -365,7 +365,7 @@ class Request<T>(
                         jsonDecoder.decodeFromStream(
                             Json.serializersModule.serializer(responseType),
                             respData.inputStream(),
-                        ) as T
+                        ) as T,
                     )
                   } catch (t: Throwable) {
                     // If we couldn't parse the response body, assume it's an error response
@@ -380,7 +380,7 @@ class Request<T>(
             }
         if (resp.statusCode() >= 400) {
           throw Exception(
-              "Request failed with status ${resp.statusCode()}: ${respData.toString(Charset.defaultCharset())}"
+              "Request failed with status ${resp.statusCode()}: ${respData.toString(Charset.defaultCharset())}",
           )
         }
         // The response handler will invoked internally by the request parser

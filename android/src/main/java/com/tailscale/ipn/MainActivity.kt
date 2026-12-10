@@ -261,7 +261,7 @@ class MainActivity : ComponentActivity() {
                     onClick = {
                       showDialog = false
                       appViewModel.directoryPickerLauncher?.launch(null)
-                    }
+                    },
                 ) {
                   Text(text = stringResource(id = R.string.taildrop_directory_picker_button))
                 }
@@ -293,7 +293,7 @@ class MainActivity : ComponentActivity() {
                 enabled =
                     backgroundRoute?.destination?.route == "main" &&
                         !isIntroScreenViewedSet() &&
-                        !AndroidTVUtil.isAndroidTV()
+                        !AndroidTVUtil.isAndroidTV(),
             )
         if (!backgroundPrompt) com.tailscale.ipn.updates.UpdatePrompt()
         Surface(color = MaterialTheme.colorScheme.inverseSurface) { // Background for the letterbox

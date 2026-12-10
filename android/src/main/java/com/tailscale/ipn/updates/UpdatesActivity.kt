@@ -118,7 +118,7 @@ class UpdatesViewModel(application: Application) : AndroidViewModel(application)
             Intent(
                 Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                 Uri.parse("package:${activity.packageName}"),
-            )
+            ),
         )
         message = R.string.su_permission_hint
       } catch (_: Exception) {
@@ -135,7 +135,7 @@ class UpdatesViewModel(application: Application) : AndroidViewModel(application)
             Intent(Intent.ACTION_VIEW).apply {
               setDataAndType(uri, "application/vnd.android.package-archive")
               addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
+            },
         )
       } catch (e: CancellationException) {
         throw e
@@ -195,7 +195,7 @@ class UpdatesActivity : ComponentActivity() {
               LinearProgressIndicator(Modifier.fillMaxWidth())
               Text(
                   if (model.progress >= 0) stringResource(R.string.su_downloading, model.progress)
-                  else stringResource(R.string.su_working)
+                  else stringResource(R.string.su_working),
               )
             }
             if (model.message != 0) Text(stringResource(model.message))
@@ -217,8 +217,8 @@ class UpdatesActivity : ComponentActivity() {
               ) {
                 Text(
                     stringResource(
-                        if (model.apk == null) R.string.su_download else R.string.su_install
-                    )
+                        if (model.apk == null) R.string.su_download else R.string.su_install,
+                    ),
                 )
               }
               TextButton(
@@ -237,9 +237,9 @@ class UpdatesActivity : ComponentActivity() {
             TextButton(
                 onClick = {
                   startActivity(
-                      Intent(Intent.ACTION_VIEW, Uri.parse("${Release.REPOSITORY}/releases"))
+                      Intent(Intent.ACTION_VIEW, Uri.parse("${Release.REPOSITORY}/releases")),
                   )
-                }
+                },
             ) {
               Text(stringResource(R.string.su_github))
             }
@@ -311,7 +311,7 @@ fun UpdatePrompt() {
               onClick = {
                 available = null
                 context.startActivity(Intent(context, UpdatesActivity::class.java))
-              }
+              },
           ) {
             Text(stringResource(R.string.su_now))
           }
@@ -323,7 +323,7 @@ fun UpdatePrompt() {
                 onClick = {
                   client.preferences.edit().putString("skipped", release.tag).apply()
                   available = null
-                }
+                },
             ) {
               Text(stringResource(R.string.su_skip))
             }

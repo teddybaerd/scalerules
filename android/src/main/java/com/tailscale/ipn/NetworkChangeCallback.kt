@@ -167,7 +167,7 @@ object NetworkChangeCallback {
               hasDns = info.linkProps.dnsServers.isNotEmpty(),
               nonMetered = info.caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED),
           )
-        }
+        },
     )
   }
 

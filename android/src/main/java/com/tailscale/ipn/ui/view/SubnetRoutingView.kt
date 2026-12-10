@@ -56,7 +56,7 @@ fun SubnetRoutingView(backToSettings: BackNavigation, model: SubnetRoutingViewMo
               }
             },
         )
-      }
+      },
   ) { innerPadding ->
     LoadingIndicator.Wrap {
       LazyColumn(modifier = Modifier.padding(innerPadding)) {
@@ -86,7 +86,7 @@ fun SubnetRoutingView(backToSettings: BackNavigation, model: SubnetRoutingViewMo
                     stringResource(R.string.use_tailscale_subnets_subtitle),
                     modifier = Modifier.padding(bottom = 8.dp),
                 )
-              }
+              },
           )
         }
         item("divider0") { Lists.SectionDivider() }
@@ -98,7 +98,7 @@ fun SubnetRoutingView(backToSettings: BackNavigation, model: SubnetRoutingViewMo
                     stringResource(R.string.run_as_subnet_router_header),
                     modifier = Modifier.padding(vertical = 8.dp),
                 )
-              }
+              },
           )
         }
 

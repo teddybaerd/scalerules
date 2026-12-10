@@ -39,7 +39,7 @@ fun RunExitNodeView(nav: ExitNodePickerNav, model: IpnViewModel = viewModel()) {
   val isRunningExitNode by model.isRunningExitNode.collectAsState()
 
   Scaffold(
-      topBar = { Header(R.string.run_as_exit_node, onBack = nav.onNavigateBackToExitNodes) }
+      topBar = { Header(R.string.run_as_exit_node, onBack = nav.onNavigateBackToExitNodes) },
   ) { innerPadding ->
     LoadingIndicator.Wrap {
       Column(

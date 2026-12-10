@@ -92,7 +92,7 @@ class ExitNodeFailoverMonitor(
                       R.string.sr_failover_diagnostic,
                       "running=${initial.running}, profile=${initial.config.controlURL == initial.controlURL && initial.config.selfID == initial.selfID}, " +
                           "priority=${initial.config.priorityIDs.indexOf(initial.selectedID) + 1}, online=${initial.config.priorityIDs.map { initial.online[it] }}",
-                  )
+                  ),
               )
             }
             if (initial.candidates.isEmpty()) return@collectLatest
@@ -142,7 +142,7 @@ class ExitNodeFailoverMonitor(
                     if (reachable) R.string.sr_failover_probe_ok
                     else R.string.sr_failover_probe_failed,
                     peer.displayName,
-                )
+                ),
             )
             continuation.resume(reachable)
           }
@@ -160,7 +160,7 @@ class ExitNodeFailoverMonitor(
           context.getString(
               if (result.isSuccess) R.string.sr_failover_switched else R.string.sr_failover_failed,
               peer.displayName,
-          )
+          ),
       )
       if (result.isSuccess) checkDNSAfterSwitch(peer.StableID, initial)
     }
@@ -202,8 +202,8 @@ class ExitNodeFailoverMonitor(
         if (!current()) return@launch
         log(
             context.getString(
-                if (available) R.string.sr_failover_dns_ok else R.string.sr_failover_dns_failed
-            )
+                if (available) R.string.sr_failover_dns_ok else R.string.sr_failover_dns_failed,
+            ),
         )
         if (available) return@launch
         if (attempt < 2) delay(5000)

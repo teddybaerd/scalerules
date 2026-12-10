@@ -20,7 +20,7 @@ class RuleJournalTest {
             """[
       {"time":1,"message":"Exit-node failover: switched"},
       {"time":2,"message":"Regelentscheidung","category":"UNKNOWN_FUTURE"}
-    ]"""
+    ]""",
         )
     assertEquals(2, RuleJournal.select(entries, JournalCategory.LEGACY).size)
     assertTrue(RuleJournal.select(entries, JournalCategory.RULES).isEmpty())

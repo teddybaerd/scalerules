@@ -114,7 +114,7 @@ fun HealthWarningView(warning: Health.UnhealthyState) {
         modifier =
             Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp)
                 .clip(shape = RoundedCornerShape(10.dp, 10.dp, 10.dp, 10.dp))
-                .fillMaxWidth()
+                .fillMaxWidth(),
     ) {
       ListItem(
           modifier = itemModifier,

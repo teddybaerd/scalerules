@@ -230,7 +230,7 @@ class MainViewModel(private val appViewModel: AppViewModel) : IpnViewModel() {
               TimeUtil.isWithinExpiryNotificationWindow(
                   window,
                   netmap.SelfNode.KeyExpiry ?: "",
-              )
+              ),
           )
         }
       }
