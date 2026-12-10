@@ -21,11 +21,15 @@
 
 ScaleRules is an independent Android VPN client for **Tailscale and Headscale**, with automatic connection rules that you define yourself.
 
-Current stable release: **[0.5.0](https://github.com/teddybaerd/scalerules/releases/tag/v0.5.0)**.
+Current stable release: **[0.5.1](https://github.com/teddybaerd/scalerules/releases/tag/v0.5.1)**.
 
 Signed APKs are available from [GitHub Releases](https://github.com/teddybaerd/scalerules/releases). Distribution is through GitHub, the built-in updater or Obtainium. Publication on the Google Play Store is not planned.
 
 ## Features
+
+### Post-quantum protection for WireGuard
+
+ScaleRules includes **ML-KEM-768** through Tailscale 1.106.4. WireGuard automatically adds it to the handshake when both peers run Tailscale 1.106 or later. [Tailscale security details](https://tailscale.com/blog/pqc-key-exchange)
 
 ### English and German
 
@@ -111,7 +115,8 @@ Choose your sign-in method under **Settings → Accounts**: Tailscale sign-in/re
 
 ## Changes in previous builds
 
-- **0.5.0 (current):** Tailscale 1.106.4 with hybrid post-quantum WireGuard handshakes. [Release notes](docs/releases/0.5.0.md).
+- **0.5.1 (current):** localized exit-node warning with local date and time, and clearer Split Tunneling settings text. [Release notes](docs/releases/0.5.1.md).
+- **0.5.0:** Tailscale 1.106.4 with hybrid post-quantum WireGuard handshakes. [Release notes](docs/releases/0.5.0.md).
 - **0.4.0:** gear icon for Settings, separate automation switches and confirmed VPN status in the rule journal and ongoing notification. [Release notes](docs/releases/0.4.0.md).
 - **0.3.0:** three prioritized exit nodes, dedicated Beta failover settings, matching switch/return timing, DNS recovery checks, separate rule/failover journals and removal of automatic Tailscale diagnostic uploads. [Full release notes](docs/releases/0.3.0.md).
 - **0.2.9:** optional preferred/backup exit-node failover with confirmed switching and delayed return; automatic recovery of active rule automation after app updates, with permission-aware recovery notifications.
@@ -174,11 +179,15 @@ ScaleRules is an independent project and is neither published nor endorsed by Ta
 
 ScaleRules ist ein unabhängiger Android-VPN-Client für **Tailscale und Headscale** mit selbst festgelegten automatischen Verbindungsregeln.
 
-Aktuelle stabile Version: **[0.5.0](https://github.com/teddybaerd/scalerules/releases/tag/v0.5.0)**.
+Aktuelle stabile Version: **[0.5.1](https://github.com/teddybaerd/scalerules/releases/tag/v0.5.1)**.
 
 Signierte APKs stehen unter [GitHub Releases](https://github.com/teddybaerd/scalerules/releases) bereit. Die Verteilung erfolgt über GitHub, den integrierten Updater oder Obtainium. Eine Veröffentlichung im Google Play Store ist nicht vorgesehen.
 
 ## Funktionen
+
+### Post-Quanten-Schutz für WireGuard
+
+ScaleRules enthält **ML-KEM-768** über Tailscale 1.106.4. WireGuard ergänzt damit automatisch den Schlüsselaustausch, wenn beide Gegenstellen Tailscale 1.106 oder neuer nutzen. [Sicherheitsdetails von Tailscale](https://tailscale.com/blog/pqc-key-exchange)
 
 ### Deutsch und Englisch
 
@@ -264,7 +273,8 @@ Unter **Einstellungen → Konten** sind Tailscale-Anmeldung/Registrierung, weite
 
 ## Änderungen der bisherigen Builds
 
-- **0.5.0 (aktuell):** Tailscale 1.106.4 mit hybridem Post-Quanten-Schlüsselaustausch für WireGuard. [Release-Hinweise](docs/releases/0.5.0.md).
+- **0.5.1 (aktuell):** lokalisierte Exit-Node-Warnung mit lokalem Datum und lokaler Uhrzeit sowie klarerer Untertitel für Split Tunneling. [Release-Hinweise](docs/releases/0.5.1.md).
+- **0.5.0:** Tailscale 1.106.4 mit hybridem Post-Quanten-Schlüsselaustausch für WireGuard. [Release-Hinweise](docs/releases/0.5.0.md).
 - **0.4.0:** Zahnrad für die Einstellungen, getrennte Automatikschalter und bestätigter VPN-Status im Regelprotokoll und in der Dauerbenachrichtigung. [Release-Hinweise](docs/releases/0.4.0.md).
 - **0.3.0:** drei priorisierte Exit Nodes, eigene Beta-Failover-Einstellungen, gleiche Ausweich-/Rückkehrzeiten, DNS-Prüfung nach Wechseln, getrennte Regel-/Failover-Protokolle und Entfernung automatischer Tailscale-Diagnose-Uploads. [Vollständige Release-Hinweise](docs/releases/0.3.0.md).
 - **0.2.9:** optionales Exit-Node-Failover mit Haupt- und Ersatzknoten, bestätigter Umschaltung und verzögerter Rückkehr; automatische Wiederaufnahme aktiver Regelautomatik nach App-Updates sowie Hinweise zum Fortsetzen bei fehlenden Berechtigungen oder blockiertem Hintergrundstart.
