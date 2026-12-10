@@ -8,12 +8,17 @@
 # ScaleRules
 
 <p align="center">
-  <img src="metadata/en-US/images/phoneScreenshots/1.png" width="230" alt="Connection rules / Verbindungsregeln" />
-  <img src="metadata/en-US/images/phoneScreenshots/2.png" width="230" alt="In-app updates / In-App-Updates" />
-  <img src="metadata/en-US/images/phoneScreenshots/3.png" width="230" alt="Background operation / Hintergrundbetrieb" />
+  <img src="docs/assets/screenshots/settings.jpg" width="230" alt="Settings / Einstellungen" />
+  <img src="docs/assets/screenshots/connection-rules.jpg" width="230" alt="Connection rules / Verbindungsregeln" />
+  <img src="docs/assets/screenshots/exit-node-failover.jpg" width="230" alt="Exit-node failover / Exit-Node-Failover" />
 </p>
 
-<p align="center"><sub>Screenshots show the German interface; the language follows your Android settings. / Die Screenshots zeigen die deutsche Oberfläche; die Sprache folgt den Android-Einstellungen.</sub></p>
+<p align="center">
+  <img src="docs/assets/screenshots/app-updates.jpg" width="230" alt="In-app updates / App-Updates" />
+  <img src="docs/assets/screenshots/vpn-notifications.jpg" width="450" alt="VPN connection and automation notifications / Benachrichtigungen zu VPN-Verbindung und Automatik" />
+</p>
+
+<p align="center"><sub>The screenshots show the German interface before the 0.5.1 text changes. / Die Screenshots zeigen die deutsche Oberfläche vor den Textkorrekturen in 0.5.1.</sub></p>
 
 <a id="english"></a>
 
