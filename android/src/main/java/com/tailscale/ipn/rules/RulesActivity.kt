@@ -28,7 +28,7 @@ open class RulesActivity : ComponentActivity() {
     title =
         getString(
             if (this is ExitNodeFailoverActivity) R.string.sr_failover_title
-            else R.string.sr_rules_title
+            else R.string.sr_rules_title,
         )
     setContent { AppTheme { Surface { RulesScreen() } } }
   }
@@ -61,7 +61,7 @@ open class RulesActivity : ComponentActivity() {
                   else R.string.sr_rules_title,
               onBack = { finish() },
           )
-        }
+        },
     ) { innerPadding ->
       Column(
           Modifier.fillMaxSize()
@@ -98,9 +98,9 @@ open class RulesActivity : ComponentActivity() {
                       Intent(
                           android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                           android.net.Uri.parse("package:$packageName"),
-                      )
+                      ),
                   )
-                }
+                },
             ) {
               Text(stringResource(R.string.sr_background_app_button))
             }
@@ -118,9 +118,9 @@ open class RulesActivity : ComponentActivity() {
                   Intent(
                       this@RulesActivity,
                       com.tailscale.ipn.background.BackgroundSettingsActivity::class.java,
-                  )
+                  ),
               )
-            }
+            },
         ) {
           Text(stringResource(R.string.sr_background_title))
         }
@@ -134,7 +134,7 @@ open class RulesActivity : ComponentActivity() {
                         RuleCondition.WIFI_NAME,
                         action = RuleAction.KEEP,
                     )
-              }
+              },
           ) {
             Text(stringResource(R.string.sr_rules_add))
           }
@@ -161,7 +161,7 @@ open class RulesActivity : ComponentActivity() {
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
-                    "${conditionLabel(rule.condition)}${if (rule.condition == RuleCondition.WIFI_NAME) ": ${rule.ssid}" else ""} → ${actionLabel(rule.action)}"
+                    "${conditionLabel(rule.condition)}${if (rule.condition == RuleCondition.WIFI_NAME) ": ${rule.ssid}" else ""} → ${actionLabel(rule.action)}",
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                   Switch(
@@ -169,7 +169,7 @@ open class RulesActivity : ComponentActivity() {
                       onCheckedChange = { enabled ->
                         pauseRules()
                         store.save(
-                            rules.map { if (it.id == rule.id) it.copy(enabled = enabled) else it }
+                            rules.map { if (it.id == rule.id) it.copy(enabled = enabled) else it },
                         )
                       },
                   )
@@ -202,7 +202,7 @@ open class RulesActivity : ComponentActivity() {
         val category = if (failoverPage) JournalCategory.FAILOVER else JournalCategory.RULES
         Text(
             stringResource(
-                if (failoverPage) R.string.sr_failover_journal else R.string.sr_rules_journal
+                if (failoverPage) R.string.sr_failover_journal else R.string.sr_rules_journal,
             ),
             style = MaterialTheme.typography.titleLarge,
         )
@@ -210,8 +210,8 @@ open class RulesActivity : ComponentActivity() {
           Text(
               stringResource(
                   if (failoverPage) R.string.sr_failover_clear_journal
-                  else R.string.sr_rules_clear_journal
-              )
+                  else R.string.sr_rules_clear_journal,
+              ),
           )
         }
         val pageEntries = RuleJournal.select(journal, category)
@@ -245,7 +245,7 @@ open class RulesActivity : ComponentActivity() {
                   pauseRules()
                   store.save(rules.filterNot { it.id == rule.id })
                   deleting = null
-                }
+                },
             ) {
               Text(stringResource(R.string.sr_rules_delete))
             }
@@ -266,7 +266,7 @@ open class RulesActivity : ComponentActivity() {
               store.save(
                   if (rules.any { it.id == updated.id })
                       rules.map { if (it.id == updated.id) updated else it }
-                  else rules + updated
+                  else rules + updated,
               )
               editing = null
             },
@@ -407,7 +407,7 @@ private fun RuleEditor(
                       condition = condition,
                       ssid = if (condition == RuleCondition.WIFI_NAME) ssid else "",
                       action = action,
-                  )
+                  ),
               )
             },
         ) {
@@ -422,7 +422,7 @@ private fun RuleEditor(
 private fun JournalEntries(entries: List<RuleJournalEntry>) {
   entries.forEach {
     Text(
-        "${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.MEDIUM).format(Date(it.time))}\n${it.message}"
+        "${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.MEDIUM).format(Date(it.time))}\n${it.message}",
     )
   }
 }

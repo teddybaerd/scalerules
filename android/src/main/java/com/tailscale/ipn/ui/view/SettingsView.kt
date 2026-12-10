@@ -66,7 +66,7 @@ fun SettingsView(
   Scaffold(
       topBar = {
         Header(titleRes = R.string.settings_title, onBack = settingsNav.onNavigateBackHome)
-      }
+      },
   ) { innerPadding ->
     Column(modifier = Modifier.padding(innerPadding).verticalScroll(rememberScrollState())) {
       if (isVPNPrepared) {
@@ -92,7 +92,7 @@ fun SettingsView(
                 android.content.Intent(
                     context,
                     com.tailscale.ipn.rules.RulesActivity::class.java,
-                )
+                ),
             )
           },
       )
@@ -105,7 +105,7 @@ fun SettingsView(
                 android.content.Intent(
                     context,
                     com.tailscale.ipn.rules.ExitNodeFailoverActivity::class.java,
-                )
+                ),
             )
           },
       )
@@ -115,7 +115,7 @@ fun SettingsView(
           subtitle =
               corpDNSEnabled?.let {
                 stringResource(
-                    if (it) R.string.using_tailscale_dns else R.string.not_using_tailscale_dns
+                    if (it) R.string.using_tailscale_dns else R.string.not_using_tailscale_dns,
                 )
               },
           onClick = settingsNav.onNavigateToDNSSettings,
@@ -166,7 +166,7 @@ fun SettingsView(
                 android.content.Intent(
                     context,
                     com.tailscale.ipn.background.BackgroundSettingsActivity::class.java,
-                )
+                ),
             )
           },
       )
@@ -179,7 +179,7 @@ fun SettingsView(
                 android.content.Intent(
                     context,
                     com.tailscale.ipn.updates.UpdatesActivity::class.java,
-                )
+                ),
             )
           },
       )
@@ -289,7 +289,7 @@ fun AdminTextView(onNavigateToAdminConsole: () -> Unit) {
             SpanStyle(
                 color = MaterialTheme.colorScheme.link,
                 textDecoration = TextDecoration.Underline,
-            )
+            ),
     ) {
       append(stringResource(id = R.string.settings_admin_link))
     }

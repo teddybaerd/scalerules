@@ -246,7 +246,7 @@ object Notifier {
         duplicateStableIDs.isEmpty() &&
             duplicateNodeIDs.isEmpty() &&
             !selfInPeersByStableID &&
-            !selfInPeersByNodeID
+            !selfInPeersByNodeID,
     ) {
       buildString {
         append("Invalid Notifier netmap")
@@ -268,7 +268,7 @@ object Notifier {
                 "$stableID=[" +
                     nodes.joinToString(",") { node -> "nodeID=${node.ID}/user=${node.User}" } +
                     "]"
-              }
+              },
           )
         }
       }
@@ -298,7 +298,7 @@ object Notifier {
   }
 
   private fun IpnState.Status.toNetworkMapOrNull(
-      profiles: Map<String, Tailcfg.UserProfile>
+      profiles: Map<String, Tailcfg.UserProfile>,
   ): Netmap.NetworkMap? {
     val self = Self?.toNode(this) ?: return null
     return Netmap.NetworkMap(

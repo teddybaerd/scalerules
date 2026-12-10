@@ -312,7 +312,7 @@
     <string name="request_timed_out_make_sure_that_is_online">Request timed out. Make sure that \'%1$s\' is online.</string>
     <string name="split_tunneling">App split tunneling</string>
     <string name="your_current_selection_will_be_cleared">Your current selection will be cleared.</string>
-    <string name="filter_apps_allowed_to_access_tailscale">Filter what apps are allowed to access Tailscale.</string>
+    <string name="filter_apps_allowed_to_access_tailscale">Choose which apps can bypass the VPN. (Split Tunneling)</string>
     <string name="selected_apps_will_access_the_internet_directly_without_using_tailscale">Apps you select will access the internet without using Tailscale.</string>
     <string name="selected_apps_will_access_tailscale">Only apps you select will be allowed to access Tailscale.</string>
     <string name="count_excluded_apps">Excluded apps (%1$s)</string>
@@ -562,6 +562,10 @@
     <string name="sr_failover_shared_automation">Failover uses the same automation service as connection rules. Starting or pausing here also starts or pauses connection rules.</string>
     <string name="sr_dns_unavailable_title">DNS unavailable</string>
     <string name="sr_dns_unavailable_text">ScaleRules cannot reach the configured DNS servers. Internet connectivity may be affected.</string>
+    <string name="sr_exit_node_unresponsive_title">Exit node unresponsive</string>
+    <string name="sr_exit_node_unresponsive_text">The selected exit node is not responding. Internet connectivity may be affected.</string>
+    <string name="sr_exit_node_unresponsive_named_text">The selected exit node “%1$s” is not responding. Internet connectivity may be affected.</string>
+    <string name="sr_exit_node_unresponsive_since_text">The selected exit node “%1$s” has not responded since %2$s at %3$s. Internet connectivity may be affected.</string>
     <string name="sr_failover_dns_ok">Exit-node failover: DNS responds through the configured resolver after switching.</string>
     <string name="sr_failover_dns_failed">Exit-node failover: DNS check after switching failed; the warning is retained while DNS remains unavailable.</string>
     <string name="sr_failover_timing_dns_hint">The same waiting time and confirmation count apply to outage switches and returns. DNS is checked after each switch through the configured resolver; persistent DNS failures remain visible.</string>

@@ -56,7 +56,7 @@ fun LoginWithCustomControlURLView(
             R.string.add_account,
             onBack = backToSettings,
         )
-      }
+      },
   ) { innerPadding ->
     val error by viewModel.errorDialog.collectAsState()
     val strings =
@@ -90,7 +90,7 @@ fun LoginWithAuthKeyView(
             R.string.add_account,
             onBack = backToSettings,
         )
-      }
+      },
   ) { innerPadding ->
     val error by viewModel.errorDialog.collectAsState()
     val strings =
@@ -124,7 +124,7 @@ fun LoginView(
       modifier =
           Modifier.padding(innerPadding)
               .fillMaxWidth()
-              .background(MaterialTheme.colorScheme.surface)
+              .background(MaterialTheme.colorScheme.surface),
   ) {
     ListItem(
         colors = MaterialTheme.colorScheme.listItem,

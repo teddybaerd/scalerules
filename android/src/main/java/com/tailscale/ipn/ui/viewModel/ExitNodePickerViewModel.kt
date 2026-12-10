@@ -133,7 +133,7 @@ class ExitNodePickerViewModel(private val nav: ExitNodePickerNav) : IpnViewModel
                 // Only show the Mullvad info view if the user is an admin and is using a Tailscale
                 // control server, as it wouldn't be actionable information otherwise.
                 shouldShowMullvadInfo.set(
-                    netmap.SelfNode.isAdmin && prefs.ControlURL.endsWith(".tailscale.com")
+                    netmap.SelfNode.isAdmin && prefs.ControlURL.endsWith(".tailscale.com"),
                 )
               }
             }

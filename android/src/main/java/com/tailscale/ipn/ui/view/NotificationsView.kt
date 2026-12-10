@@ -36,7 +36,7 @@ fun NotificationsView(backToPermissionsView: BackNavigation, openApplicationSett
   Scaffold(
       topBar = {
         Header(titleRes = R.string.permission_post_notifications, onBack = backToPermissionsView)
-      }
+      },
   ) { innerPadding ->
     LazyColumn(modifier = Modifier.padding(innerPadding)) {
       item {

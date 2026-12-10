@@ -57,7 +57,7 @@ object Lists {
   ) {
     Box(
         modifier =
-            Modifier.fillMaxWidth().background(color = backgroundColor, shape = RectangleShape)
+            Modifier.fillMaxWidth().background(color = backgroundColor, shape = RectangleShape),
     ) {
       Row(
           modifier =
@@ -82,7 +82,7 @@ object Lists {
     Box(
         modifier =
             Modifier.fillMaxWidth()
-                .background(color = MaterialTheme.colorScheme.surface, shape = RectangleShape)
+                .background(color = MaterialTheme.colorScheme.surface, shape = RectangleShape),
     ) {
       Text(
           modifier = Modifier.padding(start = 16.dp, top = 16.dp),
@@ -108,7 +108,7 @@ object Lists {
               )
             } ?: run { Text(text as String, style = style) }
           }
-        }
+        },
     )
   }
 
@@ -117,7 +117,7 @@ object Lists {
     ListItem(
         headlineContent = {
           Box(modifier = Modifier.padding(vertical = 8.dp)) { headlineContent() }
-        }
+        },
     )
   }
 }

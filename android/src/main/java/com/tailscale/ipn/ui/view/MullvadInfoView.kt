@@ -25,7 +25,9 @@ import com.tailscale.ipn.ui.viewModel.ExitNodePickerNav
 @Composable
 fun MullvadInfoView(nav: ExitNodePickerNav) {
   Scaffold(
-      topBar = { Header(R.string.choose_mullvad_exit_node, onBack = nav.onNavigateBackToExitNodes) }
+      topBar = {
+        Header(R.string.choose_mullvad_exit_node, onBack = nav.onNavigateBackToExitNodes)
+      },
   ) { innerPadding ->
     LazyColumn(
         horizontalAlignment = Alignment.CenterHorizontally,

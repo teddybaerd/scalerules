@@ -187,7 +187,7 @@ class ExitNodeFailoverTest {
   fun optionalSecondaryPreservesLegacyJsonAndRejectsDuplicates() {
     val legacy =
         kotlinx.serialization.json.Json.decodeFromString<ExitNodeFailoverConfig>(
-            """{"enabled":true,"controlURL":"https://headscale.example","selfID":"phone","primaryID":"home","fallbackID":"vps"}"""
+            """{"enabled":true,"controlURL":"https://headscale.example","selfID":"phone","primaryID":"home","fallbackID":"vps"}""",
         )
     assertTrue(legacy.valid)
     assertEquals(listOf("home", "vps"), legacy.priorityIDs)
@@ -298,10 +298,10 @@ class ExitNodeFailoverTest {
     val online = mapOf("home" to false, "home2" to true, "vps" to true)
     assertTrue(PriorityFailoverPolicy.candidates(triple, "home", online, running = false).isEmpty())
     assertTrue(
-        PriorityFailoverPolicy.candidates(triple, "home", online, controlURL = "other").isEmpty()
+        PriorityFailoverPolicy.candidates(triple, "home", online, controlURL = "other").isEmpty(),
     )
     assertTrue(
-        PriorityFailoverPolicy.candidates(triple, "home", online, selfID = "other").isEmpty()
+        PriorityFailoverPolicy.candidates(triple, "home", online, selfID = "other").isEmpty(),
     )
   }
 

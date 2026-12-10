@@ -34,7 +34,7 @@ fun TaildropDirView(
     permissionsViewModel: PermissionsViewModel,
 ) {
   Scaffold(
-      topBar = { Header(titleRes = R.string.taildrop_dir_access, onBack = backToPermissionsView) }
+      topBar = { Header(titleRes = R.string.taildrop_dir_access, onBack = backToPermissionsView) },
   ) { innerPadding ->
     LazyColumn(modifier = Modifier.padding(innerPadding)) {
       item {

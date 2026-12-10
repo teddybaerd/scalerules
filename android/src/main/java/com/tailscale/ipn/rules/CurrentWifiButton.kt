@@ -40,10 +40,10 @@ internal fun CurrentWifiButton(onSsid: (String) -> Unit) {
                 arrayOf(
                     Manifest.permission.ACCESS_COARSE_LOCATION,
                     Manifest.permission.ACCESS_FINE_LOCATION,
-                )
+                ),
             )
           } else result.ssid?.let(onSsid)
-        }
+        },
     ) {
       Text(stringResource(R.string.sr_use_current_wifi))
     }
@@ -56,8 +56,8 @@ internal fun CurrentWifiButton(onSsid: (String) -> Unit) {
                 WifiReadError.PERMISSION -> R.string.sr_current_wifi_permission
                 WifiReadError.LOCATION -> R.string.sr_current_wifi_location
                 WifiReadError.UNAVAILABLE -> R.string.sr_current_wifi_unavailable
-              }
-          )
+              },
+          ),
       )
       if (it == WifiReadError.PERMISSION || it == WifiReadError.LOCATION) {
         TextButton(
@@ -72,7 +72,7 @@ internal fun CurrentWifiButton(onSsid: (String) -> Unit) {
               try {
                 context.startActivity(intent)
               } catch (_: android.content.ActivityNotFoundException) {}
-            }
+            },
         ) {
           Text(stringResource(R.string.sr_current_wifi_settings))
         }

@@ -119,7 +119,7 @@ fun explainerText(): AnnotatedString {
             SpanStyle(
                 color = MaterialTheme.colorScheme.link,
                 textDecoration = TextDecoration.Underline,
-            )
+            ),
     ) {
       append(stringResource(id = R.string.learn_more))
     }

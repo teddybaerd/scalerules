@@ -69,7 +69,7 @@ class RulesBootReceiver : BroadcastReceiver() {
           7102,
           if (afterUpdate) R.string.sr_update_resume_title else R.string.sr_boot_title,
           context.getString(
-              if (afterUpdate) R.string.sr_update_resume else R.string.sr_boot_resume
+              if (afterUpdate) R.string.sr_update_resume else R.string.sr_boot_resume,
           ),
           Intent(context, RulesActivity::class.java),
       )

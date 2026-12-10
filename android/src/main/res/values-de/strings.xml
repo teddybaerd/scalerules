@@ -259,7 +259,7 @@
     <string name="request_timed_out_make_sure_that_is_online">Zeitüberschreitung. Stelle sicher, dass „%1$s“ online ist.</string>
     <string name="split_tunneling">VPN-Ausnahmen für Apps</string>
     <string name="your_current_selection_will_be_cleared">Deine aktuelle Auswahl wird gelöscht.</string>
-    <string name="filter_apps_allowed_to_access_tailscale">Lege fest, welche Apps das VPN verwenden dürfen.</string>
+    <string name="filter_apps_allowed_to_access_tailscale">Lege fest, welche Apps das VPN umgehen dürfen. (Split Tunneling)</string>
     <string name="selected_apps_will_access_the_internet_directly_without_using_tailscale">Ausgewählte Apps greifen direkt auf das Internet zu und umgehen das VPN.</string>
     <string name="selected_apps_will_access_tailscale">Nur ausgewählte Apps dürfen das VPN verwenden.</string>
     <string name="count_excluded_apps">Ausgeschlossene Apps (%1$s)</string>
@@ -492,6 +492,10 @@
     <string name="sr_failover_shared_automation">Failover verwendet dieselbe Automatik wie die Verbindungsregeln. Starten oder Pausieren gilt gemeinsam für beide Funktionen.</string>
     <string name="sr_dns_unavailable_title">DNS nicht verfügbar</string>
     <string name="sr_dns_unavailable_text">ScaleRules kann die konfigurierten DNS-Server nicht erreichen. Die Internetverbindung kann dadurch beeinträchtigt sein.</string>
+    <string name="sr_exit_node_unresponsive_title">Exit Node antwortet nicht</string>
+    <string name="sr_exit_node_unresponsive_text">Der ausgewählte Exit Node antwortet nicht. Die Internetverbindung kann beeinträchtigt sein.</string>
+    <string name="sr_exit_node_unresponsive_named_text">Der ausgewählte Exit Node „%1$s“ antwortet nicht. Die Internetverbindung kann beeinträchtigt sein.</string>
+    <string name="sr_exit_node_unresponsive_since_text">Der ausgewählte Exit Node „%1$s“ antwortet seit dem %2$s um %3$s Uhr nicht mehr. Die Internetverbindung kann beeinträchtigt sein.</string>
     <string name="sr_failover_dns_ok">Exit-Node-Failover: DNS antwortet nach dem Wechsel über den konfigurierten Resolver.</string>
     <string name="sr_failover_dns_failed">Exit-Node-Failover: DNS-Prüfung nach dem Wechsel fehlgeschlagen; bei weiterhin gestörtem DNS bleibt die Warnung bestehen.</string>
     <string name="sr_failover_timing_dns_hint">Für Ausfallwechsel und Rückkehr gelten dieselbe Wartezeit und Anzahl an Bestätigungsprüfungen. Nach jedem Wechsel wird DNS über den konfigurierten Resolver geprüft; anhaltende DNS-Fehler bleiben sichtbar.</string>

@@ -49,9 +49,9 @@ class ReleaseTest {
         Release.parse(
             metadata(
                 url =
-                    "${Release.REPOSITORY}/releases/download/v0.2.0/scalerules-0.2.0.apk?redirect=evil"
-            )
-        )
+                    "${Release.REPOSITORY}/releases/download/v0.2.0/scalerules-0.2.0.apk?redirect=evil",
+            ),
+        ),
     )
     assertNull(Release.parse(metadata().replace("\"draft\":false", "\"draft\":true")))
     assertNull(Release.parse(metadata().replace("\"prerelease\":false", "\"prerelease\":true")))
@@ -66,12 +66,12 @@ class ReleaseTest {
     assertNull(
         Release.parse(
             metadata(
-                extra = "," + metadata().substringAfter("\"assets\":[").substringBeforeLast("]}")
-            )
-        )
+                extra = "," + metadata().substringAfter("\"assets\":[").substringBeforeLast("]}"),
+            ),
+        ),
     )
     assertNull(
-        Release.parse("""{"draft":false,"prerelease":false,"tag_name":"v0.2.0","assets":[]}""")
+        Release.parse("""{"draft":false,"prerelease":false,"tag_name":"v0.2.0","assets":[]}"""),
     )
   }
 }

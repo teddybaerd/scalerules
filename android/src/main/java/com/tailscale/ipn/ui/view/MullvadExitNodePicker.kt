@@ -43,7 +43,7 @@ fun MullvadExitNodePicker(
                 title = { Text("${countryCode.flag()} ${any.country}") },
                 onBack = nav.onNavigateBackToMullvad,
             )
-          }
+          },
       ) { innerPadding ->
         LazyColumn(modifier = Modifier.padding(innerPadding)) {
           if (nodes.size > 1) {

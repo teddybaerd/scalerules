@@ -30,7 +30,7 @@ class UpdateClient(private val context: Context) {
                   "github.com",
                   "release-assets.githubusercontent.com",
                   "objects.githubusercontent.com",
-              )
+              ),
       )
       val connection =
           (target.openConnection() as HttpURLConnection).apply {
